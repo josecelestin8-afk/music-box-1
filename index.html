@@ -1,13 +1,135 @@
-<!doctype html>
-<html lang="fr" class="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Music Box - Streaming & Gestion de musique</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
-
+Démarré par l'utilisateur Universite de Toliara
+Obtained Jenkinsfile from git 
+https://github.com/josecelestin8-afk/BanqueMada.git
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/jenkins/workspace/A_BM
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+using credential ubuntu-ssh
+ > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/A_BM/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/josecelestin8-afk/BanqueMada.git # timeout=10
+Fetching upstream changes from https://github.com/josecelestin8-afk/BanqueMada.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.39.5'
+using GIT_SSH to set credentials 
+Verifying host key using known hosts file
+ > git fetch --tags --force --progress -- https://github.com/josecelestin8-afk/BanqueMada.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+Checking out Revision a59bafdd6a396aaa96a28d5de22ef12354adfb46 (refs/remotes/origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f a59bafdd6a396aaa96a28d5de22ef12354adfb46 # timeout=10
+Commit message: "Update compose.yaml"
+ > git rev-list --no-walk a59bafdd6a396aaa96a28d5de22ef12354adfb46 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout GitHub)
+[Pipeline] git
+09:36:20  Selected Git installation does not exist. Using Default
+09:36:20  The recommended git tool is: NONE
+09:36:20  No credentials specified
+09:36:20   > git rev-parse --resolve-git-dir /var/lib/jenkins/workspace/A_BM/.git # timeout=10
+09:36:20  Fetching changes from the remote Git repository
+09:36:21   > git config remote.origin.url https://github.com/josecelestin8-afk/BanqueMada.git # timeout=10
+09:36:21  Fetching upstream changes from https://github.com/josecelestin8-afk/BanqueMada.git
+09:36:21   > git --version # timeout=10
+09:36:21   > git --version # 'git version 2.39.5'
+09:36:21   > git fetch --tags --force --progress -- https://github.com/josecelestin8-afk/BanqueMada.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+09:36:24   > git rev-parse refs/remotes/origin/main^{commit} # timeout=10
+09:36:24  Checking out Revision a59bafdd6a396aaa96a28d5de22ef12354adfb46 (refs/remotes/origin/main)
+09:36:24   > git config core.sparsecheckout # timeout=10
+09:36:24   > git checkout -f a59bafdd6a396aaa96a28d5de22ef12354adfb46 # timeout=10
+09:36:24   > git branch -a -v --no-abbrev # timeout=10
+09:36:24   > git branch -D main # timeout=10
+09:36:25   > git checkout -b main a59bafdd6a396aaa96a28d5de22ef12354adfb46 # timeout=10
+09:36:25  Commit message: "Update compose.yaml"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verification du projet)
+[Pipeline] sh
+09:36:26  + echo Verification des fichiers...
+09:36:26  Verification des fichiers...
+09:36:26  + test -f compose.yaml
+09:36:26  + test -f Dockerfile.frontend
+09:36:26  + test -f backend/Dockerfile
+09:36:26  + test -f backend/banque_db.sql
+09:36:26  + test -f Jenkinsfile
+09:36:26  + test -d src
+09:36:26  + echo Verification terminee.
+09:36:26  Verification terminee.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Preparation du serveur Ubuntu)
+[Pipeline] sshagent
+09:36:27  [ssh-agent] Using credentials univtol
+09:36:27  $ ssh-agent
+09:36:27  SSH_AUTH_SOCK=/tmp/ssh-DFmKcTKUyUYI/agent.6082
+09:36:27  SSH_AGENT_PID=6086
+09:36:27  Running ssh-add (command line suppressed)
+09:36:27  [ssh-agent] Started.
+[Pipeline] {
+[Pipeline] sh
+09:36:28  + ssh -o StrictHostKeyChecking=accept-new univtol@192.168.10.200 sudo mkdir -p /opt/banquemada &&
+09:36:28                           sudo chown univtol:univtol /opt/banquemada
+09:36:38  sudo: a terminal is required to read the password; either use the -S option to read from standard input or configure an askpass helper
+09:36:38  sudo: a password is required
+[Pipeline] }
+09:36:38  $ ssh-agent -k
+09:36:40  unset SSH_AUTH_SOCK;
+09:36:40  unset SSH_AGENT_PID;
+09:36:40  echo Agent pid 6086 killed;
+09:36:40  [ssh-agent] Stopped.
+[Pipeline] // sshagent
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Transfert des fichiers)
+Stage "Transfert des fichiers" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploiement Docker)
+Stage "Deploiement Docker" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Verification des conteneurs)
+Stage "Verification des conteneurs" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] echo
+09:36:43  Fin du pipeline CI/CD BanqueMada.
+[Pipeline] echo
+09:36:43  Echec du deploiement BanqueMada.
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE
